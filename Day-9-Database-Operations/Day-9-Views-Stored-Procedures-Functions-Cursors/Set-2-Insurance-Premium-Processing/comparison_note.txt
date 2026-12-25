@@ -1,0 +1,15 @@
+Day 9 | Cursor and set-based comparison
+
+Cursor approach:
+- Reads overdue active policies one at a time.
+- Updates the current policy and inserts its status log.
+- The transaction around each row keeps that policy update and log together.
+- It is useful when row-by-row processing needs separate decisions.
+
+Set-based approach:
+- One UPDATE changes all overdue active policies.
+- The OUTPUT clause captures each policy's old and new status.
+- One INSERT writes all captured changes to the log table.
+
+Both versions apply the same due-date and active-status conditions.
+The set-based version is generally faster and easier to maintain for bulk updates.

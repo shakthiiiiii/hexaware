@@ -1,0 +1,16 @@
+Day 9 | Cursor and set-based comparison
+
+Cursor approach:
+- A cursor reads each eligible order separately.
+- The WHILE loop inserts one follow-up record for the current order.
+- This approach is useful when each row needs different procedural work.
+- It has extra processing overhead because SQL Server handles rows individually.
+
+Set-based approach:
+- INSERT...SELECT finds all eligible orders and inserts their follow-up records together.
+- NOT EXISTS prevents a second follow-up for an order that was already processed.
+- This approach is shorter and normally performs better for larger data sets.
+
+Both procedures use the same age and status conditions. For this requirement,
+the set-based approach is the preferred option because the same action is applied
+to every matching order.

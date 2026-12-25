@@ -1,0 +1,19 @@
+Day 9 | Cursor and set-based comparison
+
+Cursor approach:
+- Selects prepaid subscribers whose balance is below 50.
+- Reads one subscriber at a time and inserts a notification.
+- The NOT EXISTS condition avoids inserting the same reminder twice on the same day.
+- It is useful when each subscriber needs separate processing steps.
+
+Set-based approach:
+- Uses one INSERT...SELECT to insert reminders for all matching subscribers.
+- It applies the same filter and duplicate check in one statement.
+- It is normally faster and uses less procedural code.
+
+TIMING COMPARISON
+SET STATISTICS TIME ON displays CPU time and elapsed time in SSMS Messages.
+Run the cursor version first and note the elapsed time.
+Clear the test notifications, then run the set-based version and note its time.
+For a small sample, the difference may be very small. A meaningful comparison
+needs a larger number of subscriber records.

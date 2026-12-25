@@ -1,0 +1,18 @@
+=== Task 1: Hub Codes BST & Height ===
+Insertion order ['MAA', 'DEL', 'BLR', 'HYD', 'BOM', 'CCU', 'PNQ'] -> Height: 4 | Search 'HYD': True
+Sorted order    ['BLR', 'BOM', 'CCU', 'DEL', 'HYD', 'MAA', 'PNQ'] -> Height: 6 (skewed right)
+
+=== Task 2: Parcel Double-Scan Check (Hash Map) ===
+Double-scanned parcels: [('TRK-101', 'MAA'), ('TRK-102', 'BLR')]
+
+=== Task 3: 10-Hub Network (BFS Fewest Hops & DFS Reachability) ===
+Fewest hops DEPOT -> BOM: ['DEPOT', 'BLR', 'PNQ', 'BOM']
+Reachable from DEPOT (DFS): ['DEPOT', 'MAA', 'CCU', 'GAU', 'BLR', 'COK', 'PNQ', 'BOM', 'DEL', 'HYD', 'NAG']
+
+=== Task 4: Highest-Average 4-Hour Window ===
+Hourly counts: [120, 150, 180, 210, 400, 450, 480, 420, 200, 160, 130, 110]
+Best 4-hour window: hours 4..7 | Average: 437.50 parcels/hr
+
+=== Task 5: Two-Pointer Route Palindrome Check ===
+'MAA -> blr / HYD - Blr -> maa' -> True
+'MAA -> BLR -> DEL' -> False
